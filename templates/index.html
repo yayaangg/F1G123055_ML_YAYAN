@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Suit Indonesia AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 Suit Indonesia AI</h1>
+    <p class="subtitle">Upload 2 gambar dan lihat siapa menang</p>
+
+    <form method="POST" enctype="multipart/form-data" class="card">
+        <div class="upload-grid">
+            <div>
+                <label>Pemain 1</label>
+                <input type="file" name="p1" required>
+            </div>
+            <div>
+                <label>Pemain 2</label>
+                <input type="file" name="p2" required>
+            </div>
+        </div>
+        <button type="submit">🔥 Bertanding</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>🏆 {{ result.winner }} MENANG</h2>
+        <p class="rule">{{ result.rule }}</p>
+
+        <div class="players">
+
+            <div class="player">
+                <h3>Pemain 1</h3>
+                <img src="data:image/png;base64,{{ result.p1.img }}" class="preview">
+                <p><b>{{ result.p1.label }}</b></p>
+                <p>{{ "%.2f"|format(result.p1.conf*100) }}%</p>
+            </div>
+
+            <div class="player">
+                <h3>Pemain 2</h3>
+                <img src="data:image/png;base64,{{ result.p2.img }}" class="preview">
+                <p><b>{{ result.p2.label }}</b></p>
+                <p>{{ "%.2f"|format(result.p2.conf*100) }}%</p>
+            </div>
+
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
